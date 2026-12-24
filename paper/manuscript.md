@@ -1,6 +1,5 @@
 # From Combine to Competition: An Exploratory Analysis of NFL Wide Receiver Movement Characteristics
 
-*Working research title — NFL Big Data Bowl 2027*
 
 ## Abstract
 
@@ -115,7 +114,7 @@ In the exposure-filtered sample (N = 53), mean acceleration showed the strongest
 
 After excluding statistical outliers, the sensitivity sample contained 42 players. The positive mean-acceleration association remained similar in magnitude (Spearman ρ = 0.3007) but its p-value increased to 0.0530. Maximum speed showed a correlation of 0.2327 (p = 0.1381).
 
-None of the 12 correlation comparisons across the three samples survived the Bonferroni-adjusted threshold of 0.00625.
+None of the correlation tests across the three samples survived the Bonferroni-adjusted significance threshold of 0.00625. This threshold was applied separately within each sample across eight tests (four feature pairs evaluated using Pearson and Spearman correlations).
 
 ### 4.4 Bootstrap Confidence Intervals
 
@@ -154,3 +153,7 @@ This study investigated the relationship between movement characteristics measur
 Although mean acceleration showed a positive exploratory correlation in the exposure-filtered sample, it weakened in the outlier sensitivity analysis and did not survive multiple-comparison correction. The findings therefore do not establish a consistent relationship between movement in the selected Combine drill and early-game movement.
 
 This research provides an exploratory framework for linking Combine tracking measurements with professional game-tracking data. Future work could examine additional drills, larger samples, route-specific movement, and contextual game features.
+
+## 8. References
+
+[1] National Football League. NFL Big Data Bowl 2027: Competition Dataset and Rules. Kaggle. https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/rules
