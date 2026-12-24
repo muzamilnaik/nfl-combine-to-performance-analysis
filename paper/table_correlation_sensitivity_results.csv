@@ -1,0 +1,13 @@
+Sample,Feature,N,Pearson_r,Pearson_p,Spearman_rho,Spearman_p,Bonferroni_threshold,Spearman_significant_corrected
+Full matched sample,Mean Speed,71,0.0236,0.8448,-0.0665,0.5818,0.0062,False
+Full matched sample,Maximum Speed,71,0.1203,0.3176,0.0824,0.4947,0.0062,False
+Full matched sample,Mean Acceleration,71,0.187,0.1185,0.1774,0.1389,0.0062,False
+Full matched sample,Maximum Acceleration,71,0.1471,0.221,0.0514,0.6705,0.0062,False
+Exposure-filtered sample,Mean Speed,53,0.1063,0.4487,-0.0205,0.8843,0.0062,False
+Exposure-filtered sample,Maximum Speed,53,0.2037,0.1434,0.23,0.0975,0.0062,False
+Exposure-filtered sample,Mean Acceleration,53,0.2107,0.1299,0.3231,0.0183,0.0062,False
+Exposure-filtered sample,Maximum Acceleration,53,-0.0597,0.671,-0.123,0.3804,0.0062,False
+Outlier sensitivity sample,Mean Speed,42,-0.0868,0.5846,-0.1788,0.2571,0.0062,False
+Outlier sensitivity sample,Maximum Speed,42,0.1561,0.3235,0.2327,0.1381,0.0062,False
+Outlier sensitivity sample,Mean Acceleration,42,0.0708,0.656,0.3007,0.053,0.0062,False
+Outlier sensitivity sample,Maximum Acceleration,42,-0.1215,0.4433,-0.0907,0.5679,0.0062,False

@@ -1,0 +1,13 @@
+Sample,Feature,N,Pearson (95% CI),Spearman (95% CI),Valid_Bootstraps
+Full matched sample,Mean Speed,71,"0.024 [-0.232, 0.258]","-0.066 [-0.310, 0.172]",5000
+Full matched sample,Maximum Speed,71,"0.120 [-0.120, 0.351]","0.082 [-0.153, 0.314]",5000
+Full matched sample,Mean Acceleration,71,"0.187 [-0.079, 0.448]","0.177 [-0.080, 0.410]",5000
+Full matched sample,Maximum Acceleration,71,"0.147 [-0.118, 0.329]","0.051 [-0.198, 0.296]",5000
+Exposure-filtered sample,Mean Speed,53,"0.106 [-0.188, 0.401]","-0.020 [-0.295, 0.261]",5000
+Exposure-filtered sample,Maximum Speed,53,"0.204 [-0.060, 0.438]","0.230 [-0.035, 0.463]",5000
+Exposure-filtered sample,Mean Acceleration,53,"0.211 [-0.103, 0.569]","0.323 [0.022, 0.584]",5000
+Exposure-filtered sample,Maximum Acceleration,53,"-0.060 [-0.305, 0.156]","-0.123 [-0.387, 0.162]",5000
+Outlier sensitivity sample,Mean Speed,42,"-0.087 [-0.373, 0.071]","-0.179 [-0.448, 0.133]",5000
+Outlier sensitivity sample,Maximum Speed,42,"0.156 [-0.071, 0.401]","0.233 [-0.073, 0.495]",5000
+Outlier sensitivity sample,Mean Acceleration,42,"0.071 [-0.228, 0.564]","0.301 [-0.065, 0.615]",5000
+Outlier sensitivity sample,Maximum Acceleration,42,"-0.122 [-0.362, 0.186]","-0.091 [-0.376, 0.219]",5000
