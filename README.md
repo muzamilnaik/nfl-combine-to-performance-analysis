@@ -1,272 +1,187 @@
-# NFL Combine to NFL Game Movement Analysis
+# From Combine to Competition: An Exploratory Analysis of NFL Wide Receiver Movement Characteristics
+
+An exploratory research project investigating whether movement characteristics measured during the NFL Scouting Combine are associated with wide receiver movement during regular-season NFL games.
+
+**Project:** NFL Big Data Bowl 2027  
+**Research focus:** Combine-to-game movement analysis  
+**Position group:** Wide Receivers (WR)  
+**Author:** Muzamil Naik  
+**GitHub:** [muzamilnaik](https://github.com/muzamilnaik)
+
+---
 
 ## Overview
 
-This project investigates whether movement characteristics measured through NFL Combine tracking data are associated with the movement characteristics demonstrated by wide receivers during regular-season NFL games.
+The NFL Scouting Combine provides standardized measurements of player athleticism and movement capabilities. However, it remains an open question how strongly these measurements are associated with movement observed during actual NFL games.
 
-Conducted as a research-oriented project for the **NFL Big Data Bowl 2027**, the study connects sensor-derived Combine measurements with NFL player-tracking observations to examine how movement characteristics relate across controlled Combine drills and actual game situations.
+This project investigates the relationship between selected Combine movement characteristics and regular-season game-tracking measurements among wide receivers.
 
-Rather than focusing primarily on predictive modeling, the project follows an exploratory statistical approach involving data understanding, player-level linkage, feature engineering, validation, correlation analysis, regression modeling, and sensitivity analysis.
+The analysis connects player-level Combine tracking data with NFL regular-season tracking data using player identifiers. It focuses on movement characteristics such as speed and acceleration, using an exploratory statistical approach.
 
-The goal is to investigate the consistency of movement characteristics across these two different environments and understand the limitations of drawing conclusions from Combine measurements alone.
+The objective is to examine associations between controlled Combine drill measurements and movement observed in game situations—not to establish causation or build a validated player-performance prediction model.
 
-**Competition Writeup:** [NFL Combine Traits and Game Tracking Analysis](https://kaggle.com/competitions/nfl-big-data-bowl-2027/writeups/nfl-combine-traits-and-game-tracking-analysis)
+## Research Question
 
-## Central Research Question
+**Are movement characteristics measured during the NFL Combine associated with wide receiver movement characteristics during regular-season NFL games?**
 
-> To what extent are NFL Combine movement characteristics associated with the movement characteristics of wide receivers during regular-season NFL games?
-
-The study focuses on four movement characteristics:
+The study examines four primary movement measures:
 
 - Mean speed
 - Maximum speed
 - Mean acceleration
 - Maximum acceleration
 
-## Research Objectives
+## Dataset
 
-- Understand and validate the available Combine and NFL tracking datasets.
-- Identify and link players across Combine and regular-season tracking records.
-- Investigate movement characteristics during a selected Combine drill.
-- Extract movement-related features from NFL game tracking data.
-- Examine associations between Combine and NFL movement characteristics.
-- Evaluate the influence of player exposure and unusual observations.
-- Apply statistical methods to assess the consistency and robustness of observed relationships.
-- Document findings, methodological limitations, and opportunities for further research.
+The project uses data provided through the [NFL Big Data Bowl 2027 competition](https://www.kaggle.com/competitions/nfl-big-data-bowl-2027).
 
-## Datasets
+The analysis combines:
 
-The project uses datasets provided through the NFL Big Data Bowl 2027 competition on Kaggle.
+1. **NFL Combine tracking data** — movement measurements recorded during Combine drills.
+2. **NFL game tracking data** — player movement observations recorded during regular-season games.
+3. **Player and game information** — used to identify players, seasons, and regular-season observations.
 
-Important datasets include:
+The selected Combine drill is `COMEBACK_ROUTE_RIGHT`.
 
-| Dataset | Description |
-|---|---|
-| `players.csv` | Player identification, position, and draft-related information. |
-| `combine_results.csv` | Traditional NFL Combine measurements. |
-| `combine_tracking.csv` | Sensor-tracking observations from Combine drills. |
-| `games.csv` | Game information, including seasons and game types. |
-| `player_play.csv` | Player-level information associated with NFL plays. |
+Game movement is examined during the first three seconds after the snap, using tracking observations recorded at 10 Hz.
 
-The analysis uses player identifiers to establish links between Combine and NFL tracking records.
+### Sample construction
 
-## Research Methodology
-
-### 1. Data Understanding and Validation
-
-- Examined dataset structures, dimensions, data types, and missing values.
-- Investigated player identifiers and record uniqueness.
-- Explored player-position distributions.
-- Examined Combine measurement availability.
-- Investigated differences between Combine and NFL position classifications.
-- Validated relationships between relevant datasets.
-
-### 2. Combine Tracking Exploration
-
-- Explored Combine tracking data and drill classifications.
-- Investigated players, events, attempts, and observation counts.
-- Examined speed, acceleration, trajectories, direction, and recorded distance.
-- Compared individual player attempts and movement profiles.
-- Investigated unusual observations without automatically treating them as errors.
-
-### 3. Combine Movement Feature Engineering
-
-Converted observation-level tracking data into player-level movement characteristics.
-
-The selected drill for the main investigation was `COMEBACK_ROUTE_RIGHT`, selected descriptively based on player-level maximum acceleration, not predictive performance.
-
-The extracted movement characteristics included:
-
-- Mean speed
-- Maximum speed
-- Mean acceleration magnitude
-- Maximum acceleration magnitude
-
-### 4. NFL Game Tracking Analysis
-
-- Examined NFL player-tracking observations.
-- Restricted the main analysis to regular-season games.
-- Linked NFL tracking records to Combine participants.
-- Examined player participation and tracking exposure.
-- Extracted movement characteristics during the first three seconds after the snap (0–3 seconds).
-- Aggregated play-level measurements into player-level features.
-
-The three-second window represents an early post-snap movement period, not the complete duration of a receiver's route.
-
-### 5. Player Linkage
-
-Combine and NFL tracking records were linked using player identifiers.
-
-| Sample | Players |
+| Analysis stage | Players |
 |---|---:|
-| Players in the selected Combine drill | 94 |
-| Matched Combine and NFL tracking players | 71 |
+| Players with observations in the selected Combine drill | 94 |
+| Matched with regular-season game tracking data | 71 |
 | Exposure-filtered sample (at least 100 observed plays) | 53 |
 | Outlier sensitivity sample | 42 |
 
-### 6. Statistical Analysis
+The final sample sizes differ across analyses because of matching, exposure restrictions, and outlier sensitivity checks.
 
-The main analysis examined relationships between corresponding Combine and NFL movement characteristics.
+## Methodology
 
-Methods included:
+The project follows these main stages:
 
-- Pearson and Spearman correlation.
-- Multiple-comparison correction using the Bonferroni method.
-- Exposure-adjusted ordinary least squares regression.
-- HC3 heteroscedasticity-robust standard errors.
-- Player-level bootstrap confidence intervals using 5,000 resamples.
-- Exposure sensitivity analysis.
-- Outlier sensitivity analysis.
-- Regression diagnostics and influence assessment.
+1. **Data understanding:** Inspect the available datasets, variables, data types, and player identifiers.
+2. **Game data preparation:** Understand game-level information and identify regular-season observations.
+3. **Tracking data exploration:** Examine the structure and movement variables in the tracking data.
+4. **Combine-to-game linkage:** Match Combine observations with regular-season tracking data using player identifiers.
+5. **Movement feature extraction:** Calculate player-level movement summaries from the selected Combine drill and game-tracking window.
+6. **Statistical analysis:** Examine associations using correlation analysis and regression.
+7. **Robustness and diagnostics:** Evaluate exposure restrictions, outlier sensitivity, bootstrap confidence intervals, and regression diagnostics.
 
-These methods were used to evaluate whether observed relationships were consistent across different analytical samples and modeling approaches.
+### Statistical methods
+
+- Descriptive statistical analysis
+- Spearman rank correlation
+- Exposure-filtered sensitivity analysis
+- Outlier sensitivity analysis using the IQR method
+- Player-level bootstrap confidence intervals
+- Exposure-adjusted ordinary least squares regression
+- HC3 heteroskedasticity-robust standard errors
+- Regression diagnostics, including Jarque–Bera, Breusch–Pagan, and Cook's distance
 
 ## Key Findings
 
-### 1. Full Matched Sample
+The analysis produced several observations:
 
-For the 71 matched players, the observed Spearman correlations between corresponding Combine and NFL movement characteristics were generally weak.
+- In the full matched sample of 71 wide receivers, none of the four primary Combine-to-game movement correlations was statistically significant at the conventional 5% level.
+- In the exposure-filtered sample of 53 players, Combine mean acceleration showed a positive Spearman association with game mean acceleration (ρ = 0.3231, p = 0.0183).
+- This association weakened in the outlier sensitivity sample of 42 players (ρ = 0.3007, p = 0.0530).
+- After applying the Bonferroni-adjusted significance threshold, none of the correlation tests across the examined samples met the adjusted threshold.
+- Exposure-adjusted regression results did not provide strong evidence of independent associations between the four Combine movement measures and their corresponding game movement measures.
 
-No correlation reached conventional statistical significance at the 0.05 level.
+Overall, the findings suggest that relationships between controlled Combine movement measurements and movement observed in regular-season games are not straightforward. The results also highlight the importance of player exposure, sample size, and analytical sensitivity when interpreting tracking data.
 
-### 2. Exposure-Filtered Sample
+## Important Interpretation Notes
 
-Among the 53 players with at least 100 observed NFL tracking plays, the strongest observed relationship was between Combine mean acceleration and NFL mean acceleration.
+This study is exploratory and has several important boundaries:
 
-- Spearman correlation: 0.3231
-- p-value: 0.0183
+- The first three seconds after the snap represent an early-game movement window, not the complete duration of a route.
+- Acceleration (`a`) represents acceleration magnitude; it is not a signed measure of braking or deceleration.
+- Combine and game measurements are collected in different contexts and are not directly equivalent.
+- The number of observed tracked plays is an exposure measure, not an exact measure of a player's complete career participation.
+- The results describe statistical associations and should not be interpreted as causal relationships.
+- The analysis does not establish a validated predictive or scouting model.
 
-This represents a positive association in the exposure-filtered sample. However, it did not remain statistically significant after applying the Bonferroni correction threshold of 0.00625.
-
-### 3. Sensitivity Analysis
-
-In the 42-player outlier-filtered sample, the corresponding mean-acceleration correlation remained positive:
-
-- Spearman correlation: 0.3007
-- p-value: 0.0530
-
-The direction of the association was similar, but the evidence was not statistically significant at the conventional 0.05 level.
-
-### 4. Regression Analysis
-
-Exposure-adjusted regression models were examined using HC3 robust inference.
-
-All four corresponding Combine movement coefficients had confidence intervals containing zero and p-values greater than 0.05.
-
-The regression analysis therefore did not establish statistically significant independent associations.
-
-### 5. Bootstrap Analysis
-
-A total of 5,000 player-level bootstrap resamples were used to evaluate uncertainty.
-
-The exposure-filtered mean-acceleration Spearman correlation had a pointwise 95% confidence interval of [0.0218, 0.5840].
-
-However, the corresponding interval in the outlier sensitivity sample included zero.
-
-These bootstrap intervals were pointwise and were not multiple-comparison adjusted.
-
-## Overall Interpretation
-
-The findings provide limited evidence that Combine movement characteristics consistently correspond to the same movement characteristics demonstrated during regular-season NFL games.
-
-Mean acceleration showed a positive exploratory association in the exposure-filtered sample, but the result was not sufficiently robust to establish a general relationship.
-
-The study does not demonstrate that Combine measurements are useless or that they cannot contribute to player evaluation. Instead, it highlights the difficulty of translating movement measurements from controlled drills into actual game environments.
-
-The results are exploratory and should not be interpreted as evidence of causation or predictive validity.
-
-## Project Structure
+## Repository Structure
 
 ```text
 NFL/
+│
 ├── data/
+│
 ├── notebooks/
 │   ├── 01_data_understanding.ipynb
 │   ├── 02_game_data_understanding.ipynb
 │   ├── 03_game_tracking_understanding.ipynb
-│   ├── 04_combine_nfl_analysis.ipynb
-│   ├── 05_analysis_validation.ipynb
 │   └── 06_combine_to_game_linkage.ipynb
+│
+├── exploratory/
+│   ├── 04_combine_nfl_analysis.ipynb
+│   └── 05_receiving_performance_exploration.ipynb
+│
 ├── figures/
-│   ├── research_methodology_workflow.png
-│   └── final_combine_nfl_relationships.png
+│   ├── final_combine_nfl_relationships.png
+│   └── research_methodology_workflow.png
+│
 └── paper/
-    ├── manuscript.md
-    ├── references.md
-    ├── table_primary_regression_results.csv
-    ├── table_bootstrap_confidence_intervals.csv
+    └── manuscript.md
+    └── references.md
+    └── table_bootstrap_confidence_intervals.csv
     └── table_correlation_sensitivity_results.csv
+    └── table_primary_regression_results.csv
 ```
+
+### Notebook organization
+
+- **Notebooks 01–03:** Foundational data understanding and tracking-data exploration.
+- **Notebook 06:** Primary analysis for the final Combine-to-game movement study.
+- **Exploratory Notebook 04:** Earlier investigation of Combine measurements and NFL career/receiving performance.
+- **Exploratory Notebook 05:** Preliminary analysis and validation of Combine-to-receiving-performance relationships.
+
+Notebooks 04 and 05 are preserved for research transparency. They investigate a different research direction and are not the source of the final movement-study results.
+
+## Reproducibility
+
+To reproduce the primary analysis:
+
+1. Download the required datasets from the [NFL Big Data Bowl 2027 Kaggle competition](https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/data).
+2. Place the required data files in the local `data/` directory.
+3. Open the notebooks in order to understand the data preparation and analysis workflow.
+4. Run `06_combine_to_game_linkage.ipynb` for the primary Combine-to-game movement analysis.
+
+The notebooks use relative paths to access the local data directory. Your local environment should have the Python libraries imported in the notebooks installed.
+
+**Paper directory**
+
+The paper/ directory contains the research manuscript in Markdown format, its references, and CSV files containing supporting analytical results.
 
 ## Research Outputs
 
-### Figures
-
-- `research_methodology_workflow.png` — Overview of the research methodology.
-- `final_combine_nfl_relationships.png` — Visualization of the relationships between Combine and NFL movement characteristics.
-
-### Manuscript
-
-The complete research manuscript is available at:
-
-`paper/manuscript.md`
-
-Supporting statistical tables and references are maintained in the `paper/` directory.
-
-### Main Research Notebook
-
-The primary investigation and research documentation are available in:
-
-`notebooks/06_combine_to_game_linkage.ipynb`
-
-Earlier notebooks document the foundational data understanding and exploratory stages of the project.
-
-## Tools and Technologies
-
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- SciPy
-- Scikit-learn
-- Statsmodels
-- Jupyter Notebook
-- Git and GitHub
-
-## Research Principles
-
-This project emphasizes:
-
-1. Understanding data before modeling.
-2. Validating player linkage and measurement quality.
-3. Using appropriate statistical methods.
-4. Investigating uncertainty and sensitivity.
-5. Avoiding unsupported causal and predictive claims.
-6. Documenting analytical decisions and limitations.
-7. Maintaining reproducibility and transparency.
-
-## Limitations
-
-- The matched sample is relatively small.
-- The selected Combine drill and NFL game movement windows represent different movement contexts.
-- Combine measurements aggregate observations across available drill attempts, whereas NFL measurements are based on early post-snap tracking windows.
-- Observed tracking plays are an imperfect measure of player exposure.
-- Results may be influenced by player roles, game situations, and other unmeasured factors.
-- The findings are observational and do not establish causality.
-- The analysis does not establish out-of-sample predictive performance.
-
-## Current Status
-
-**Research analysis completed and NFL Big Data Bowl 2027 University Track Writeup submitted.**
-
-The project has completed its primary statistical analyses, sensitivity checks, bootstrap analysis, manuscript preparation, and competition submission.
-
-The submitted research writeup is publicly available on Kaggle.
+- **Kaggle Notebook:** [NFL Combine Traits and Game Tracking Analysis](https://www.kaggle.com/code/muzamil6/nfl-combine-traits-and-game-tracking-analysis)
+- **Kaggle Competition Write-up:** [NFL Combine Traits and Game Tracking Analysis](https://kaggle.com/competitions/nfl-big-data-bowl-2027/writeups/nfl-combine-traits-and-game-tracking-analysis)
+- **Research Manuscript:** Available in the `paper/` directory.
+- **Figures:** Available in the `figures/` directory.
 
 ## Competition
 
-**NFL Big Data Bowl 2027 — Kaggle**
+This project was developed as part of the **NFL Big Data Bowl 2027**, which challenges participants to use NFL player-tracking data to investigate football-related research questions.
 
-- [Competition Page](https://www.kaggle.com/competitions/nfl-big-data-bowl-2027)
-- [Submitted Research Writeup](https://kaggle.com/competitions/nfl-big-data-bowl-2027/writeups/nfl-combine-traits-and-game-tracking-analysis)
+## Citation
+
+Michael Lopez, Ally Blake, Tom Bliss, Addison Howard, and Paul Mooney. *NFL Big Data Bowl 2027*. Kaggle, 2026.
+
+## Author
+
+**Muzamil Naik**  
+MSc Data Science  
+Cluster University Srinagar
+
+- GitHub: [muzamilnaik](https://github.com/muzamilnaik)
+- Kaggle: [muzamil6](https://www.kaggle.com/muzamil6)
+- ORCID: [0009-0006-9522-2539](https://orcid.org/0009-0006-9522-2539)
+
+
+
+
+
+
