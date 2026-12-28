@@ -174,7 +174,7 @@ Michael Lopez, Ally Blake, Tom Bliss, Addison Howard, and Paul Mooney. *NFL Big 
 
 **Muzamil Naik**  
 MSc Data Science  
-Cluster University Srinagar
+
 
 - GitHub: [muzamilnaik](https://github.com/muzamilnaik)
 - Kaggle: [muzamil6](https://www.kaggle.com/muzamil6)
