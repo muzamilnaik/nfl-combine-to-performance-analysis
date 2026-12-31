@@ -6,7 +6,7 @@ An exploratory research project investigating whether movement characteristics m
 **Research focus:** Combine-to-game movement analysis  
 **Position group:** Wide Receivers (WR)  
 **Author:** Muzamil Naik  
-**Status:** Competition write-up submitted; formal research publication pending.
+**Status:** Research preprint published on Zenodo; Kaggle competition write-up submitted.
 
 ---
 
@@ -14,9 +14,17 @@ An exploratory research project investigating whether movement characteristics m
 
 **From Combine to Competition: An Exploratory Analysis of NFL Wide Receiver Movement Characteristics**
 
-The final research manuscript is available here:
+The final research manuscript is publicly available as a research preprint on Zenodo.
 
 **[Read the Research Paper (PDF)](paper/NFL_Combine_to_Game_Movement_Research_.pdf)**
+
+**[View Published Preprint on Zenodo](https://zenodo.org/records/25788425)**
+
+**DOI:** [10.5281/zenodo.25788425](https://doi.org/10.5281/zenodo.25788425)
+
+**Version:** 1.0  
+**Publication date:** December 2026  
+**License:** Creative Commons Attribution 4.0 International (CC BY 4.0)
 
 The manuscript, references, supporting tables and research figures are also available in this repository.
 
@@ -174,6 +182,8 @@ The `paper/` directory contains:
 
 ## Research Outputs
 
+- **Published Research Preprint:** [Zenodo Record](https://zenodo.org/records/25788425)
+- **Research DOI:** [10.5281/zenodo.25788425](https://doi.org/10.5281/zenodo.25788425)
 - **Final Research Paper:** [Download PDF](paper/NFL_Combine_to_Game_Movement_Research_.pdf)
 - **GitHub Repository:** [NFL Combine to Performance Analysis](https://github.com/muzamilnaik/nfl-combine-to-performance-analysis)
 - **Kaggle Notebook:** [NFL Combine Traits and Game Tracking Analysis](https://www.kaggle.com/code/muzamil6/nfl-combine-traits-and-game-tracking-analysis)
@@ -186,11 +196,22 @@ This project was developed as part of the **NFL Big Data Bowl 2027**.
 
 The corresponding Kaggle University Track competition write-up has been submitted.
 
-The research manuscript has been completed and compiled into a PDF. Formal publication and DOI registration are pending.
+The research manuscript has been published as a public preprint on Zenodo.
+
+**Publication details:**
+
+- Repository: Zenodo
+- Record: [25788425](https://zenodo.org/records/25788425)
+- DOI: [10.5281/zenodo.25788425](https://doi.org/10.5281/zenodo.25788425)
+- Version: 1.0
+
+The manuscript is a research preprint and has not undergone journal peer review.
 
 ## Citation
 
-Michael Lopez, Ally Blake, Tom Bliss, Addison Howard, and Paul Mooney. *NFL Big Data Bowl 2027*. Kaggle, 2026.
+If you use or refer to this research, please cite:
+
+Naik, M. (2026). *From Combine to Competition: An Exploratory Analysis of NFL Wide Receiver Movement Characteristics* (Version 1.0). Zenodo. https://doi.org/10.5281/zenodo.25788425
 
 ## Author
 
@@ -201,3 +222,5 @@ Cluster University Srinagar
 - GitHub: [muzamilnaik](https://github.com/muzamilnaik)
 - Kaggle: [muzamil6](https://www.kaggle.com/muzamil6)
 - ORCID: [0009-0006-9522-2539](https://orcid.org/0009-0006-9522-2539)
+
+
